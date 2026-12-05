@@ -18,8 +18,8 @@ On Debian or Ubuntu: `sudo apt-get install -y python3`. On Fedora or RHEL: `sudo
 
 | Check | Result |
 | --- | --- |
-| Python 3.12, one core (`taskset -c 0`) | 30 s, peak memory 550 MB |
-| `python:3.8-slim` container, `--network none --cpus 1 --memory 2g`, code mounted read only | 41 s, output identical to the local run |
+| Python 3.12, one core (`taskset -c 0`) | 32 to 35 s, peak memory 550 MB |
+| `python:3.8-slim` container, `--network none --cpus 1 --memory 2g`, code mounted read only | 44 s, output identical to the local run, tests pass |
 | `check_format.py matches.csv` | passes |
 
 The limit is 90 seconds. As a safety net for a much slower machine, the program stops matching at 80 seconds and writes the pairs found so far (it prints a warning if that happens). Change with `RECONCILE_BUDGET_S=<seconds>`.

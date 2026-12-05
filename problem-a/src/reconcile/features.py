@@ -121,7 +121,7 @@ class Featurizer:
         a, b = self.A[ai], self.B[bi]
         hits, near = fuzzy_hits(a, b, self.tokfreq)
         f[2] = hits / min(len(a.core), len(b.core))
-        f[26] = near
+        f[26] = min(near, 3)  # capped so the gate's bound of 3 * weight is always safe
         f[3] = 0.0 if a.dels[0].isdisjoint(b.dels[0]) else 1.0
         if f[2] == 1.0 and f[20] == 0:
             f[21] = 1.0
@@ -143,7 +143,7 @@ def make_gate(feat, w):
     logit(cheap features) + upper_bound, without building a feature list.
 
     Used to drop most pairs before any allocation. Must stay in step with
-    Featurizer.cheap and Featurizer.upper_bound; tests/test_gate.py checks it.
+    Featurizer.cheap and Featurizer.upper_bound; tests/test_reconcile.py checks it.
     """
     A, B, nkc, freq = feat.A, feat.B, feat.nkc, feat.freq
     log = math.log

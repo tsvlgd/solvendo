@@ -47,6 +47,28 @@ class Normalise(unittest.TestCase):
         self.assertEqual(city_key("234 Tower, New York"), city_key("New York"))
 
 
+class Robustness(unittest.TestCase):
+    def test_accents_fold_and_non_latin_names_survive(self):
+        self.assertEqual(split_name("Müller Industrie GmbH"), split_name("Muller Industrie GmbH"))
+        self.assertEqual(city_key("München"), city_key("Munchen"))
+        self.assertTrue(split_name("ООО Ромашка")[0])  # not emptied
+        self.assertNotEqual(split_name("ООО Ромашка")[0], split_name("ООО Вектор")[0])
+
+    def test_odd_files_do_not_crash(self):
+        with tempfile.TemporaryDirectory() as d:
+            pa, pb = os.path.join(d, "a.csv"), os.path.join(d, "b.csv")
+            with open(pa, "w", encoding="latin-1", newline="") as f:   # not UTF-8, renamed id column
+                f.write("id,Name,Jurisdiction,City\nA000001,Caf\xe9 Steel Ltd,FR,Paris\nA000002\n\n")
+            with open(pb, "w", encoding="utf-8-sig", newline="") as f:  # byte order mark, short row
+                f.write("record_id,name,jurisdiction,city,address_line,incorporated,registry_ref\n"
+                        "B000001,Cafe Steel Limited,FR,PAR,,,\nB000002,Other Foods SA\n")
+            out = os.path.join(d, "m.csv")
+            done = subprocess.run([str(ROOT / "run.sh"), pa, pb, out], capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            with open(out, newline="") as f:
+                self.assertIn(["A000001", "B000001"], list(csv.reader(f)))
+
+
 class Repair(unittest.TestCase):
     def setUp(self):
         names = ["Alpha Global Steel Limited", "Beta Imports Finance Pte Ltd", "Gamma and Sons Power Ltda",

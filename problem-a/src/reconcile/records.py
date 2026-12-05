@@ -3,7 +3,7 @@ import csv
 import re
 from functools import lru_cache
 
-from .normalize import Vocab, address_key, city_key, parse_date, raw_tokens, split_name
+from .normalize import Vocab, address_key, city_key, fold, parse_date, raw_tokens, split_name
 
 
 class Rec:
@@ -33,12 +33,37 @@ def deletions(tok):
     return frozenset(out)
 
 
+COLUMNS = ("record_id", "name", "jurisdiction", "city", "address_line", "incorporated", "registry_ref")
+
+
 def _read(path):
-    with open(path, newline="", encoding="utf-8-sig") as f:  # tolerate a byte order mark
-        return list(csv.DictReader(f))
+    """Read a register as a list of dicts with the seven expected keys.
+
+    Tolerant on purpose, because the scored files are unseen: accepts a byte
+    order mark, falls back to Latin-1 when the file is not UTF-8, matches
+    header names ignoring case and spaces, takes the first column as the id
+    if no 'record_id' header exists, and treats short rows as blank fields.
+    """
+    try:
+        with open(path, newline="", encoding="utf-8-sig") as f:
+            table = list(csv.reader(f))
+    except UnicodeDecodeError:
+        with open(path, newline="", encoding="latin-1") as f:
+            table = list(csv.reader(f))
+    if not table:
+        return []
+    header = [h.strip().lower().replace(" ", "_") for h in table[0]]
+    pos = {c: header.index(c) for c in COLUMNS if c in header}
+    pos.setdefault("record_id", 0)
+    rows = []
+    for raw in table[1:]:
+        row = {c: (raw[i] if i < len(raw) else "") for c, i in pos.items()}
+        if row["record_id"].strip():
+            rows.append(row)
+    return rows
 
 
-_NOT_ALNUM = re.compile(r"[^a-z0-9]+")
+_NOT_ALNUM = re.compile(r"[\W_]+")
 
 
 def _records(rows, toks, vocab):
@@ -59,7 +84,7 @@ def _records(rows, toks, vocab):
             rid=row["record_id"].strip(),
             core=tuple(core),
             compact="".join(core),
-            rawc=_NOT_ALNUM.sub("", name_raw.lower()),
+            rawc=_NOT_ALNUM.sub("", fold(name_raw)),
             legal=frozenset(legal),
             juris=(row.get("jurisdiction", "") or "").strip().upper(),
             city=city_key(city_raw),

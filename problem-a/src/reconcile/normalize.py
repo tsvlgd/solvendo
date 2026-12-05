@@ -4,6 +4,7 @@ Every rule here is generic (legal forms, common abbreviations, date
 formats). No rule names a specific company.
 """
 import re
+import unicodedata
 
 # Abbreviations mapped to one canonical word. Applied token by token.
 ABBREV = {
@@ -32,12 +33,21 @@ LEGAL = {
     "oy", "ab", "as", "pty", "bhd", "sdn", "lp", "llp", "tda",
 }
 
-_SPLIT = re.compile(r"[^a-z0-9]+")
+_SPLIT = re.compile(r"[\W_]+")  # same as [^a-z0-9]+ for ASCII; keeps non Latin letters as tokens
+
+
+def fold(s):
+    """Lowercase and strip accents so 'Müller' equals 'Muller'. ASCII text is returned as is."""
+    s = s.lower()
+    if s.isascii():
+        return s
+    s = unicodedata.normalize("NFKD", s)
+    return "".join(ch for ch in s if not unicodedata.combining(ch))
 
 
 def raw_tokens(name):
     """Lowercase, expand '&' and 'O/S', drop dots so 'L.L.C.' becomes 'llc'. No abbreviation map yet."""
-    s = name.lower().replace("o/s", " overseas ")
+    s = fold(name).replace("o/s", " overseas ")
     s = s.replace("&", " and ").replace(".", "").replace("'", "")
     if "kaisha" in s or "company" in s or "societe" in s:
         for pat, rep in PHRASES:
@@ -163,12 +173,12 @@ def city_key(city):
     if not city:
         return ""
     part = city.rsplit(",", 1)[-1]
-    s = _SPLIT.sub("", part.lower())
+    s = _SPLIT.sub("", fold(part))
     return s[:3]
 
 
 def address_key(addr):
-    return " ".join(t for t in _SPLIT.split(addr.lower()) if t)
+    return " ".join(t for t in _SPLIT.split(fold(addr)) if t)
 
 
 _MONTHS = {m: i for i, m in enumerate(

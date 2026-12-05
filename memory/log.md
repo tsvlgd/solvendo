@@ -1,1 +1,2 @@
 - 2026-12-05: scanned inputs, scaffolded repo, created GitHub repo.
+- 2026-12-05: built and verified Problem A (F1 0.972 cross validated), answered Problem B from primary sources, independent review of A applied.

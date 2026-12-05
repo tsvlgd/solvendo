@@ -35,18 +35,14 @@ LEGAL = {
 _SPLIT = re.compile(r"[^a-z0-9]+")
 
 
-def name_tokens(name):
-    """Lowercase, expand '&', drop dots so 'L.L.C.' becomes 'llc', map abbreviations."""
+def raw_tokens(name):
+    """Lowercase, expand '&' and 'O/S', drop dots so 'L.L.C.' becomes 'llc'. No abbreviation map yet."""
     s = name.lower().replace("o/s", " overseas ")
     s = s.replace("&", " and ").replace(".", "").replace("'", "")
-    for pat, rep in PHRASES:
-        s = pat.sub(rep, s)
-    return [ABBREV.get(t, t) for t in _SPLIT.split(s) if t]
-
-
-# Long legal words, recognised even with one typo ('Limietd', 'Corporaton').
-_LEGAL_LONG = {"limited": "ltd", "private": "pvt", "corporation": "corp",
-               "incorporated": "inc", "aktiengesellschaft": "ag"}
+    if "kaisha" in s or "company" in s or "societe" in s:
+        for pat, rep in PHRASES:
+            s = pat.sub(rep, s)
+    return [t for t in _SPLIT.split(s) if t]
 
 
 def _dels(tok):
@@ -55,40 +51,102 @@ def _dels(tok):
     return out
 
 
-_LEGAL_DEL = {}
-for _w, _c in _LEGAL_LONG.items():
-    for _d in _dels(_w):
-        _LEGAL_DEL[_d] = _c
-_LEGAL_SORTED = {"".join(sorted(t)): t for t in LEGAL if len(t) >= 3}
+class Vocab:
+    """Word counts over both files, used to repair typos and broken spacing.
 
-
-def _fix_legal(tok, at_end):
-    """Map a trailing token with a small typo onto its legal form, else return it.
-
-    Short anagrams ('pet' for 'pte') only count at the very end of the name
-    or just before another legal word, so 'Pet Foods Ltd' keeps 'pet'.
+    A typo sits one edit from a word that is at least RATIO times more
+    frequent; two real words or brands one edit apart have similar counts.
+    Nothing is hard coded: the word list comes from the files being matched.
     """
-    if tok in LEGAL:
-        return tok
-    if len(tok) >= 6:
-        for d in _dels(tok):
-            if d in _LEGAL_DEL:
-                return _LEGAL_DEL[d]
-    if at_end and 3 <= len(tok) <= 5:
-        return _LEGAL_SORTED.get("".join(sorted(tok)), tok)  # 'pet' -> 'pte'
-    return tok
+    MIN_COMMON = 5   # a token seen this often is treated as a real word
+    RATIO = 20       # a correction must be this many times more frequent
+
+    def __init__(self, token_lists):
+        counts = {}
+        for toks in token_lists:
+            for t in toks:
+                counts[t] = counts.get(t, 0) + 1
+        self.counts = counts
+        self.common = {t for t, c in counts.items() if c >= self.MIN_COMMON}
+        self._near = {}
+        for t in self.common:
+            if len(t) >= 3:
+                for d in _dels(t):
+                    self._near.setdefault(d, []).append(t)
+        self._fixed = {}
+
+    def spell(self, tok):
+        """Return the common word one edit away, or tok when none is clearly meant."""
+        hit = self._fixed.get(tok)
+        if hit is not None:
+            return hit
+        out = tok
+        if len(tok) >= 3 and not tok.isdigit():
+            mine = self.counts.get(tok, 0)
+            cands = {c for d in _dels(tok) for c in self._near.get(d, ()) if c != tok}
+            if len(tok) < 5:  # short words: only swapped letters count as a typo ('pet' for 'pte')
+                key = sorted(tok)
+                cands = {c for c in cands if sorted(c) == key}
+            ranked = sorted(cands, key=lambda c: -self.counts[c])
+            if ranked and self.counts[ranked[0]] >= self.RATIO * max(1, mine):
+                clear = len(ranked) == 1 or self.counts[ranked[1]] < 0.2 * self.counts[ranked[0]]
+                if clear:
+                    out = ranked[0]
+        self._fixed[tok] = out
+        return out
+
+    def repair(self, toks):
+        """Fix moved, missing or extra spaces, then spelling."""
+        common = self.common
+        if all(t in common for t in toks):
+            return [self.spell(t) for t in toks]
+        out = []
+        i, n = 0, len(toks)
+        while i < n:
+            t = toks[i]
+            nxt = toks[i + 1] if i + 1 < n else None
+            if nxt is not None and (t not in common or nxt not in common):
+                if t + nxt in common:                                   # 'fin ance'
+                    out.append(t + nxt)
+                    i += 2
+                    continue
+                if len(t) > 1 and t[:-1] in common and t[-1] + nxt in common:   # 'powerl tda'
+                    out += [t[:-1], t[-1] + nxt]
+                    i += 2
+                    continue
+                if len(nxt) > 1 and t + nxt[0] in common and nxt[1:] in common:  # 'an dsons'
+                    out += [t + nxt[0], nxt[1:]]
+                    i += 2
+                    continue
+            if t not in common and len(t) >= 5:                          # 'financepte'
+                best = None
+                for k in range(2, len(t) - 1):
+                    u, v = t[:k], t[k:]
+                    if u in common and v in common:
+                        score = min(self.counts[u], self.counts[v])
+                        if best is None or score > best[0]:
+                            best = (score, u, v)
+                if best:
+                    out += [best[1], best[2]]
+                    i += 1
+                    continue
+            out.append(t)
+            i += 1
+        return [self.spell(t) for t in out]
 
 
-def split_name(name):
+def split_name(name, vocab=None, toks=None):
     """Return (core tokens, legal form tokens).
 
     'and' is dropped, except that '& Co' inside a name is part of its
     identity ('Eriith & Co Bearings' is not 'Eriith Bearings'), so it
-    becomes the core token 'andco'. Legal words are only looked for at
-    the end of the name, where legal forms sit.
+    becomes the core token 'andco'.
     """
-    toks = name_tokens(name)
-    n = len(toks)
+    if toks is None:
+        toks = raw_tokens(name)
+    if vocab is not None:
+        toks = vocab.repair(toks)
+    toks = [ABBREV.get(t, t) for t in toks]
     core, legal = [], []
     for i, t in enumerate(toks):
         if t == "and":
@@ -96,9 +154,6 @@ def split_name(name):
         if t == "co" and i > 0 and toks[i - 1] == "and":
             core.append("andco")
             continue
-        if i >= n - 3:
-            at_end = i == n - 1 or toks[i + 1] in LEGAL or _fix_legal(toks[i + 1], False) in LEGAL
-            t = _fix_legal(t, at_end)
         (legal if t in LEGAL else core).append(t)
     return core, legal
 

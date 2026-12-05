@@ -1,8 +1,9 @@
 """Load a register CSV into compact, normalised records."""
 import csv
+import re
 from functools import lru_cache
 
-from .normalize import address_key, city_key, parse_date, split_name
+from .normalize import Vocab, address_key, city_key, parse_date, raw_tokens, split_name
 
 
 class Rec:
@@ -10,12 +11,13 @@ class Rec:
 
     core     core name tokens, in order
     compact  core tokens joined without spaces
+    rawc     the whole name, lowercase letters and digits only (for truncation checks)
     legal    legal form tokens
     date     (year, frozenset of (month, day)) or None
     ref      registry_ref digits without the file prefix
     dels     per core token: the token and its one deletion variants
     """
-    __slots__ = ("rid", "core", "compact", "legal", "juris", "city", "addr", "date", "ref", "dels")
+    __slots__ = ("rid", "core", "compact", "rawc", "legal", "juris", "city", "addr", "date", "ref", "dels")
 
     def __init__(self, **kw):
         for k, v in kw.items():
@@ -31,27 +33,48 @@ def deletions(tok):
     return frozenset(out)
 
 
-def load(path):
+def _read(path):
+    with open(path, newline="", encoding="utf-8-sig") as f:  # tolerate a byte order mark
+        return list(csv.DictReader(f))
+
+
+_NOT_ALNUM = re.compile(r"[^a-z0-9]+")
+
+
+def _records(rows, toks, vocab):
     recs = []
-    with open(path, newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            core, legal = split_name(row.get("name", "") or "")
-            # A missing address sometimes sits in the city field.
-            city_raw = row.get("city", "") or ""
-            addr_raw = row.get("address_line", "") or ""
-            if not addr_raw and "," in city_raw:
-                addr_raw = city_raw
-            ref = (row.get("registry_ref", "") or "").strip()
-            recs.append(Rec(
-                rid=row["record_id"].strip(),
-                core=tuple(core),
-                compact="".join(core),
-                legal=frozenset(legal),
-                juris=(row.get("jurisdiction", "") or "").strip().upper(),
-                city=city_key(city_raw),
-                addr=address_key(addr_raw),
-                date=parse_date(row.get("incorporated", "") or ""),
-                ref=ref[1:] if len(ref) > 1 and ref[0].isalpha() else ref,
-                dels=tuple(deletions(t) for t in core),
-            ))
+    for row, tk in zip(rows, toks):
+        name_raw = row.get("name", "") or ""
+        core, legal = split_name(name_raw, vocab, tk)
+        city_raw = row.get("city", "") or ""
+        addr_raw = row.get("address_line", "") or ""
+        # A missing address sometimes sits in the city field, and a missing
+        # city can be read from the end of the address.
+        if not addr_raw and "," in city_raw:
+            addr_raw = city_raw
+        if not city_raw and "," in addr_raw:
+            city_raw = addr_raw
+        ref = (row.get("registry_ref", "") or "").strip()
+        recs.append(Rec(
+            rid=row["record_id"].strip(),
+            core=tuple(core),
+            compact="".join(core),
+            rawc=_NOT_ALNUM.sub("", name_raw.lower()),
+            legal=frozenset(legal),
+            juris=(row.get("jurisdiction", "") or "").strip().upper(),
+            city=city_key(city_raw),
+            addr=address_key(addr_raw),
+            date=parse_date(row.get("incorporated", "") or ""),
+            ref=ref[1:] if len(ref) > 1 and ref[0].isalpha() else ref,
+            dels=tuple(deletions(t) for t in core),
+        ))
     return recs
+
+
+def load_pair(path_a, path_b):
+    """Load both registers. The vocabulary for typo repair comes from both files together."""
+    rows_a, rows_b = _read(path_a), _read(path_b)
+    toks_a = [raw_tokens(r.get("name", "") or "") for r in rows_a]
+    toks_b = [raw_tokens(r.get("name", "") or "") for r in rows_b]
+    vocab = Vocab(toks_a + toks_b)
+    return _records(rows_a, toks_a, vocab), _records(rows_b, toks_b, vocab)

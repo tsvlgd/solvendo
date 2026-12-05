@@ -8,7 +8,7 @@ The number of shared keys is kept as a cheap similarity signal.
 from collections import defaultdict
 from functools import lru_cache
 
-MAX_BLOCK = 60  # keys shared by more B rows than this carry no identity
+MAX_BLOCK = 30  # keys shared by more B rows than this carry no identity
 
 
 @lru_cache(maxsize=None)

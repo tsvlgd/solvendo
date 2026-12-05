@@ -69,11 +69,6 @@ def score(w, x):
     return sigmoid(logit(x, w))
 
 
-def save(path, names, w, threshold):
-    with open(path, "w") as f:
-        json.dump({"features": names, "weights": w, "threshold": threshold}, f, indent=1)
-
-
 def load(path):
     with open(path) as f:
         return json.load(f)

@@ -4,7 +4,7 @@ from functools import lru_cache
 from . import model
 from .blocking import _name_keys, candidates
 from .features import Featurizer
-from .records import load
+from .records import load_pair
 
 
 @lru_cache(maxsize=None)
@@ -18,7 +18,7 @@ def name_key_count(r):
 
 def build(path_a, path_b, only_a=None):
     """Return (A, B, list of (ai, bi, features)). only_a limits to some A record ids."""
-    A, B = load(path_a), load(path_b)
+    A, B = load_pair(path_a, path_b)
     feat = Featurizer(A, B, name_key_count)
     allowed = None
     if only_a is not None:
@@ -29,7 +29,3 @@ def build(path_a, path_b, only_a=None):
             continue
         rows.append((ai, bi, feat(ai, bi, n, o)))
     return A, B, rows
-
-
-def predict(A, B, rows, weights, threshold):
-    return [(A[ai].rid, B[bi].rid) for ai, bi, x in rows if model.score(weights, x) >= threshold]

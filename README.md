@@ -17,6 +17,6 @@ Two problems: a record reconciler and a claim verifier. The brief is in `problem
 | Problem A install steps | `problem-a/SETUP.md` | nothing to install |
 | Problem A expected score | `problem-a/claims.json` | F1 0.968 claimed; 0.972 measured by cross validation |
 | Problem B answers | `problem-b/answers.json` | 30 answers, format checker passes |
-| Problem B expected score | `problem-b/claims_check.json` | 27 correct, Brier 0.16, derived from stated confidences |
+| Problem B expected score | `problem-b/claims_check.json` | 27 correct, Brier 0.17, derived from stated confidences |
 
 Source files were scanned before use; see `SECURITY_SCAN.md`. Checksums of the original inputs are in `SOURCE_CHECKSUMS.txt`.

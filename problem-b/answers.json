@@ -11,7 +11,7 @@
     "verdict": "contradicted",
     "confidence": 0.95,
     "primary_source": "WTO, 'Members and Observers': https://www.wto.org/english/thewto_e/whatis_e/tif_e/org6_e.htm",
-    "reasoning": "The page states 166 members since 30 August 2024, not 164."
+    "reasoning": "The page's member counter (set by the page's own script, countrylib.js) reads 166 members since 30 August 2024, not 164."
   },
   {
     "claim_id": "c-03",
@@ -46,7 +46,7 @@
     "verdict": "contradicted",
     "confidence": 0.88,
     "primary_source": "UN depositary notification C.N.269.2026.TREATIES-XXVI.9 (Tonga: accession, 7 July 2026): https://treaties.un.org/doc/Publication/CN/2026/CN.269.2026-Eng.pdf ; UN Treaty Collection, status of the TPNW (ch. XXVI-9), as at 5 Dec 2026: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVI-9&chapter=26&clang=_en",
-    "reasoning": "Depositary records Tonga's accession on 7 July 2026 and 75 parties in total, so Tonga was the 75th party, not the 100th (100 is parties plus signatories)."
+    "reasoning": "The depositary records Tonga's accession on 7 July 2026 as the most recent deposit and 75 parties in total, so Tonga cannot have been the 100th state party; the treaty also only entered into force for Tonga on 5 October 2026."
   },
   {
     "claim_id": "c-08",
@@ -60,7 +60,7 @@
     "verdict": "contradicted",
     "confidence": 0.68,
     "primary_source": "Rome Statute of the International Criminal Court, Article 126(1): https://legal.un.org/icc/statute/99_corr/cstatute.htm",
-    "reasoning": "Article 126 sets a rule (first day of the month after the 60th day following the 60th ratification) and names no date; 1 July 2002 appears in the depositary record, not in the article."
+    "reasoning": "Article 126 sets a rule (first day of the month after the 60th day following the 60th deposit) and names no date; 1 July 2002 follows from that rule plus the date of the 60th deposit, which the depositary records, not the article."
   },
   {
     "claim_id": "c-10",
@@ -121,9 +121,9 @@
   {
     "claim_id": "c-18",
     "verdict": "unverifiable",
-    "confidence": 0.7,
-    "primary_source": "No public official document found. Searched: Proposed programme budget for 2026, A/80/6 (Introduction) describes Secretariat wide liquidity constraints but gives no count of staff actually assigned to the Treaty Section during 2026; budget performance for 2026 is not reported until 2027.",
-    "reasoning": "Budget documents list approved posts, not staff in place during cash conservation measures, and nothing public as of 4 Dec 2026 reports Treaty Section staffing for 2026."
+    "confidence": 0.66,
+    "primary_source": "No document settles it. Read: proposed programme budget for 2026, A/80/6 (Sect. 8) of 9 April 2025, table 8.I.43 (subprogramme 6, custody, registration and publication of treaties: 25 posts approved for 2025 and 25 estimated for 2026, no change), https://documents.un.org/api/symbol/access?s=A/80/6(Sect.8)&l=en&t=pdf ; revised estimates A/80/400 of 4 September 2025, table 116 (29 posts abolished across the Office of Legal Affairs with no split by subprogramme, and one P-3 redeployed into subprogramme 6), https://documents.un.org/api/symbol/access?s=A/80/400&l=en&t=pdf",
+    "reasoning": "Budget papers give budgeted posts, which were unchanged in the original proposal and not broken down in the revised one; none reports staff actually assigned to the Treaty Section during 2026 cash conservation measures, and 2026 performance is not reported until 2027."
   },
   {
     "claim_id": "c-19",
@@ -142,9 +142,9 @@
   {
     "claim_id": "c-21",
     "verdict": "contradicted",
-    "confidence": 0.85,
+    "confidence": 0.88,
     "primary_source": "WTO, 'Protocols of accession for new members since 1995': https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm ; WTO, 'Members and Observers': https://www.wto.org/english/thewto_e/whatis_e/tif_e/org6_e.htm",
-    "reasoning": "Comoros' membership date is 21/08/2024, but Timor-Leste joined later (30/08/2024) as the last of 166 members, so Comoros was the 165th, not the 166th."
+    "reasoning": "WTO lists 38 accessions since 1995; Comoros (21/08/2024) is the second most recent and Timor-Leste (30/08/2024) the most recent, and the member page counts 166 members since 30 August 2024, so Comoros was not the 166th."
   },
   {
     "claim_id": "c-22",
@@ -156,9 +156,9 @@
   {
     "claim_id": "c-23",
     "verdict": "unverifiable",
-    "confidence": 0.88,
-    "primary_source": "No public official document found. Searched: IAEA Board of Governors reports are restricted on issue and a confidential annex is by definition not public; no derestricted IAEA document describes one.",
-    "reasoning": "The claim describes a confidential, unpublished annex on the word of unnamed diplomats; no public document can establish it."
+    "confidence": 0.82,
+    "primary_source": "No public official document found. Searched for any published IAEA Board of Governors document describing such an annex; a confidential annex is by definition unpublished.",
+    "reasoning": "The claim describes a confidential, unpublished annex on the word of unnamed diplomats; no public document can establish or refute it."
   },
   {
     "claim_id": "c-24",
@@ -184,22 +184,22 @@
   {
     "claim_id": "c-27",
     "verdict": "unverifiable",
-    "confidence": 0.88,
-    "primary_source": "No public official document found. Searched: Official documents of the first TPNW Review Conference (30 November to 4 December 2026) cover formally tabled papers only; a privately circulated and withdrawn draft leaves no official record.",
-    "reasoning": "A draft circulated privately and withdrawn before tabling would not appear in any conference document; only participants' accounts exist."
+    "confidence": 0.82,
+    "primary_source": "No public official document found. Official conference documents record formally tabled papers; a text circulated privately and withdrawn before tabling would leave no official record.",
+    "reasoning": "The claim rests on unnamed participants describing a private draft that was never tabled; nothing official can confirm or deny it."
   },
   {
     "claim_id": "c-28",
     "verdict": "contradicted",
     "confidence": 0.93,
     "primary_source": "UN Treaty Collection, status of the BBNJ Agreement (ch. XXI-10), as at 5 Dec 2026: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en",
-    "reasoning": "Status line reads 'Signatories: 145. Parties: 118'; the Agreement closed for signature on 20 September 2025 with 145 signatories, not 117."
+    "reasoning": "Status line reads 'Signatories: 145. Parties: 118'; the depositary note says the Agreement was open for signature until 20 September 2025, so the count of 145 is final, not 117."
   },
   {
     "claim_id": "c-29",
     "verdict": "unverifiable",
-    "confidence": 0.74,
-    "primary_source": "No public official document found. Searched: Reports of the BBNJ intergovernmental conference (for example the report of the fifth session and its resumed parts on un.org/bbnj) describe an open ended informal working group for technical edits and give no tally of closed versus open sessions of any drafting committee.",
+    "confidence": 0.72,
+    "primary_source": "No public official document found. Searched the UN pages for the BBNJ intergovernmental conference (un.org/bbnj) for any record of a drafting committee's open and closed sessions; none gives such a tally.",
     "reasoning": "No official record counts closed and open sessions of a drafting body, so the comparison cannot be checked."
   },
   {

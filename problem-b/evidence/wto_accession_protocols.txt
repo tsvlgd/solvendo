@@ -7,3 +7,5 @@ Rows (Member | Membership date DD/MM/YYYY | documents):
 Afghanistan | 29/07/2016 | WT/ACC/AFG/36 | WT/ACC/AFG/36/Add.1 > Download | WT/ACC/AFG/36/Add.2 | WT/L/974 | WT/L/974 | 
 Comoros | 21/08/2024 | WT/ACC/COM/51; WT/MIN(24)/3 | WT/ACC/COM/51/Add.1; WT/MIN(24)/3/Add.1 > Download | WT/ACC/COM/51/Add.2; WT/MIN(24)/3/Add.2 | WT/MIN(24)/31; WT/L/1186 | WT/MIN(24)/31; WT/L/1186 
 Timor-Leste | 30/08/2024 | WT/ACC/TLS/34; WT/MIN(24)/4 | WT/ACC/TLS/34/Add.1; WT/MIN(24)/4/Add.1 > Download | WT/ACC/TLS/34/Add.2; WT/MIN(24)/4/Add.2 | WT/MIN(24)/32, WT/L/1187 | WT/MIN(24)/32, WT/L/1
+
+COUNT (derived by sorting every dated row of the table): 38 accessions since 1995. Four most recent: Liberia, Republic of 14/07/2016; Afghanistan 29/07/2016; Comoros 21/08/2024; Timor-Leste 30/08/2024

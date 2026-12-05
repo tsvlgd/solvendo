@@ -11,3 +11,8 @@ PARTICIPANT ROWS (Participant | Signature | Ratification, Acceptance(A), Approva
 Gabon | 23 Sep 2026 | 
 Ghana | 20 Sep 2017 | 26 Sep 2025
 Tonga | | 7 Jul 2026 a
+
+MOST RECENT DEPOSITS (derived by sorting the ratification/accession column by date):
+Solomon Islands | 24 Sep 2024 | 24 Sep 2024
+Ghana | 20 Sep 2017 | 26 Sep 2025
+Tonga | | 7 Jul 2026 a

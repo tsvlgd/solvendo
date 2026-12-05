@@ -18,3 +18,5 @@ Every file is a verbatim extract of an official page or document, fetched on 202
 | `bbnj_article_68.txt` | https://treaties.un.org/doc/Publication/CTC/Ch_XXI_10.pdf (certified true copy) | `6c64fcdd1b4f66c0...` |
 | `untc_cn269_2026_tonga_accession.txt` | https://treaties.un.org/doc/Publication/CN/2026/CN.269.2026-Eng.pdf (PDF saved beside this file) | `31d59285d429c44a...` |
 | `ican_tonga_release_NOT_PRIMARY.txt` | https://www.icanw.org/tonga_becomes_100th_country_to_join_un_nuclear_ban_treaty | `0ac40aa5d35924f0...` |
+| `un_budget_a80_6_sect8_table_8_I_43.txt` | https://documents.un.org/api/symbol/access?s=A/80/6(Sect.8)&l=en&t=pdf (A/80/6 (Sect. 8), 9 April 2025) | `4559bd7fcdb5e99d...` |
+| `un_budget_a80_400_table_116.txt` | https://documents.un.org/api/symbol/access?s=A/80/400&l=en&t=pdf (A/80/400, 4 September 2025, section on the Office of Legal Affairs) | `6f2bb29a8babb2c0...` |

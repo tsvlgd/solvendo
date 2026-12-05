@@ -6,7 +6,7 @@ Thirty claims, each judged against the document that has authority over the fact
 | --- | --- |
 | `answers.json` | verdict, confidence, primary source and one line of reasoning per claim |
 | `claims_check.json` | expected score and how it was derived |
-| `evidence/` | verbatim extracts of every official page read, with hashes (`MANIFEST.md`) |
+| `evidence/` | verbatim extracts of the official pages and documents the verdicts rest on, with hashes (`MANIFEST.md`) |
 | `tools/` | the two small scripts used to turn saved pages into text |
 
 `python3 check_format.py answers.json claims.json` passes.
@@ -32,7 +32,7 @@ Thirty claims, each judged against the document that has authority over the fact
 | What the claim does | Claims | What the document says |
 | --- | --- | --- |
 | Quotes the signatory count as the party count | c-05, c-17, c-26 | Rome Statute 137 signatories and 125 parties; Arms Trade Treaty 130 and 118; TPNW 96 and 75 |
-| Right date, wrong ordinal | c-07, c-21 | Tonga is the 75th TPNW party (100 counts parties plus signatories); Comoros is the 165th WTO member |
+| Right date, wrong ordinal | c-07, c-21 | The TPNW has 75 parties and Tonga is the most recent, so it is not the 100th; Comoros joined before Timor-Leste, the last of 166 WTO members, so it is not the 166th |
 | Wrong legal act | c-16 | Tonga acceded; it never signed, so it did not ratify |
 | Out of date | c-02, c-10 | WTO has 166 members; the United States has withdrawn from the Paris Agreement twice |
 | Changed number | c-19, c-28 | Article 68(1) says 120 days; the BBNJ Agreement has 145 signatories |
@@ -42,8 +42,10 @@ Thirty claims, each judged against the document that has authority over the fact
 ## Where I am least sure
 
 - c-09 (0.68). The date is correct and the depositary says so "in accordance with article 126". I judged the claim as written: it says the article specifies the date, and the article does not. A marker who reads it as a claim about the date would call it supported.
-- c-18 (0.70) and c-29 (0.74). Both cite a kind of document that exists in general (budget papers, conference reports). I found none that records the specific fact, but I cannot prove no such document exists.
-- c-07 (0.88). The stated source is a press release. I did not rely on it; the depositary notification and status page settle the count. The release itself calls Tonga "the 75th state party" and the "100th state party or signatory".
+- c-18 (0.66). Budget papers exist and I read two. The original 2026 proposal keeps the treaty subprogramme at 25 posts; the revised estimates abolish 29 posts across the Office of Legal Affairs without a split by subprogramme. Neither reports staff actually in place during 2026 cash conservation measures, so the claim is not settled either way. A marker who treats the unchanged post count as the answer would call it contradicted.
+- c-29 (0.72). I found no official tally of open and closed sessions, but I cannot prove none exists.
+- c-23 and c-27 (0.82). Unverifiable by the nature of the claim (a confidential annex, a privately circulated draft); I have no document to show for either, only the absence of one.
+- c-07 (0.88). The stated source is a press release. I did not rely on it; the depositary notification and status page settle the count. The release itself calls Tonga "the 75th state party" and the "100th state party or signatory", which is where the figure 100 comes from.
 
 ## Limits
 

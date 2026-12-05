@@ -1,0 +1,16 @@
+SOURCE: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVI-8&chapter=26&clang=_en
+RETRIEVED: 2026-12-05 (IST)
+RAW FILE SHA256: 75dbd44bcf012c67a7ee09618cd95dd3adc669b0fce99e979beac2acc621abab
+NOTE: verbatim extracts from the page; rows are 'cell | cell | cell'.
+
+STATUS AS AT : 05-12-2026 04:15:52 EDT
+Entry into force | : | 24 December 2014, in accordance with article 22.
+Status | : | Signatories : 130. Parties : 118
+
+PARTICIPANT ROWS (Participant | Signature | Ratification, Acceptance(A), Approval(AA), Accession(a)):
+United States of America 3 | 25 Sep 2013 | | 
+
+FOOTNOTES:
+3 In a communication received on 18 July 2019, the Government of the United States of America informed the Secretary-General of the following:
+“This is to inform you, in connection with the Arms Trade Treaty, done at New York on April 2, 2013, that the United States does not intend to become a party to the treaty. Accordingly, the United States has no legal obligations arising from its signature on September 25, 2013.
+The United States requests that its intention not to become a party, as expressed in this letter, be reflected in the depositary’s status lists relating to this treaty, and all other publicly available media relating to the treaty be updated to reflect this intention not to become a party.”

@@ -1,0 +1,6 @@
+SOURCE: https://www.wto.org/english/thewto_e/countries_e/timor_leste_e.htm
+RETRIEVED: 2026-12-05 (IST)
+RAW FILE SHA256: 7127b032d8f19c1979343e95e7fc5f6c15ae8d7ffc192e711b29605e6e920b88
+NOTE: verbatim extracts from the page; rows are 'cell | cell | cell'.
+
+Timor-Leste has been a member of the WTO since 30 August 2024. News

@@ -1,0 +1,9 @@
+SOURCE: https://treaties.un.org/doc/Publication/CTC/Ch_XXI_10.pdf (certified true copy)
+RETRIEVED: 2026-12-05 (IST)
+RAW FILE SHA256: 6c64fcdd1b4f66c019f4bf0b5e4155c676f14d78fba065a2a40be5dec7014e12
+NOTE: verbatim extracts from the page; rows are 'cell | cell | cell'.
+
+                                       Article 68
+                                     Entry into force
+1. This Agreement shall enter into force 120 days after the date of deposit of the
+sixtieth instrument of ratification, approval, acceptance or accession.

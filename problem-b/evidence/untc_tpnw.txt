@@ -1,0 +1,13 @@
+SOURCE: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVI-9&chapter=26&clang=_en
+RETRIEVED: 2026-12-05 (IST)
+RAW FILE SHA256: d0bc7eda87355422bbc806e7c71d12fe77535318f310f8f4db68390e02eaf416
+NOTE: verbatim extracts from the page; rows are 'cell | cell | cell'.
+
+STATUS AS AT : 05-12-2026 04:15:52 EDT
+Entry into force | : | 22 January 2021, in accordance with article 15.
+Status | : | Signatories : 96. Parties : 75
+
+PARTICIPANT ROWS (Participant | Signature | Ratification, Acceptance(A), Approval(AA), Accession(a)):
+Gabon | 23 Sep 2026 | 
+Ghana | 20 Sep 2017 | 26 Sep 2025
+Tonga | | 7 Jul 2026 a

@@ -1,0 +1,6 @@
+SOURCE: https://www.wto.org/english/thewto_e/countries_e/comoros_e.htm
+RETRIEVED: 2026-12-05 (IST)
+RAW FILE SHA256: 8eb62f6824680a99ef62126ef6ad9f294f9facacc867d79c83fea40fac49736e
+NOTE: verbatim extracts from the page; rows are 'cell | cell | cell'.
+
+Comoros has been a member of the WTO since 21 August 2024. News

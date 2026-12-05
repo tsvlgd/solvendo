@@ -1,0 +1,6 @@
+SOURCE: https://legal.un.org/icc/statute/99_corr/cstatute.htm (also https://www.icc-cpi.int/sites/default/files/2024-05/Rome-Statute-eng.pdf, same wording)
+RETRIEVED: 2026-12-05 (IST)
+RAW FILE SHA256: 93045a4b28b2f5376981a693e873610ad183f0549f6d5c49cbbea9b2d3d72b51
+NOTE: verbatim extracts from the page; rows are 'cell | cell | cell'.
+
+Article 126 Entry into force 1. This Statute shall enter into force on the first day of the month after the 60th day following the date of the deposit of the 60th instrument of ratification, acceptance, approval or accession with the Secretary-General of the United Nations. 2. For each State ratifying, accepting, approving or acceding to this Statute after the deposit of the 60th instrument of ratification, acceptance, approval or accession, the Statute shall enter into force on the first day of the month after the 60th day following the deposit by such State of its instrument of ratification, acceptance, approval or accession. Article 127

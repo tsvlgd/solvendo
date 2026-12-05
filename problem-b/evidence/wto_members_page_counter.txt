@@ -1,0 +1,8 @@
+SOURCE: https://www.wto.org/english/thewto_e/whatis_e/tif_e/org6_e.htm (member count and date are filled in by https://www.wto.org/library/countrylib.js)
+RETRIEVED: 2026-12-05 (IST)
+RAW FILE SHA256: cfa2cdd81760b34ea7cb361705e44b9044cc47dbdaecbd458130e7e27ccab44d
+NOTE: verbatim extracts from the page; rows are 'cell | cell | cell'.
+
+The page prints '<numMembers> members since <lastMemberDate>' using these two lines of countrylib.js:
+var numMembers = 166; // Current number of WTO Members
+var lastMemberDate = "30/08/2024"; // Date on which last member joined (DD/MM/YYYY)

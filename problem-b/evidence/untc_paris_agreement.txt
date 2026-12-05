@@ -1,0 +1,14 @@
+SOURCE: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+RETRIEVED: 2026-12-05 (IST)
+RAW FILE SHA256: 33b70d4db3c70d352d182047b1b2c61213210756bfe9b34510ced5956d017f52
+NOTE: verbatim extracts from the page; rows are 'cell | cell | cell'.
+
+STATUS AS AT : 05-12-2026 04:15:52 EDT
+Entry into force | : | 4 November 2016, in accordance with article 21(1) : "The Agreement enters into force on the thirtieth day after the date on which at least 55 Parties to the Convention accounting in total for at least an estimated 55 per cent of the total global greenhouse gas emissions have deposited their instruments of ratification, acceptance, approval or accession"..
+Status | : | Signatories : 194. Parties : 194
+
+PARTICIPANT ROWS (Participant | Signature | Ratification, Acceptance(A), Approval(AA), Accession(a)):
+United States of America 7 | [22 Apr 2016 ] | [20 Jan 2021 A]
+
+FOOTNOTES:
+7 On 3 September 2016, the Government of the United States of America deposited its instrument of acceptance of the Agreement (See C.N.612.2016 .TREATIES-XXVII.7.d of 3 September 2016). On 4 November 2019, the Government of the United States of America notified the Secretary-General of its decision to withdraw from the Agreement which took effect on 4 November 2020 in accordance with article 28 (1) and (2) of the Agreement (See C.N.575.2019 .TREATIES-XXVII.7.d of 4 November 2019). On 20 January 2021, the Government of the United States of America deposited its instrument of acceptance of the Agreement (See C.N.10.2021 .TREATIES-XXVII.7.d of 20 January 2021). On 27 January 2025, the Government of the United States of America notified the Secretary-General of its decision to withdraw from the Agreement which took effect on 27 January 2026 in accordance with article 28 (1) and (2) of the Agreement (See C.N.71.2025 .TREATIES-XXVII.7.d of 27 January 2025).

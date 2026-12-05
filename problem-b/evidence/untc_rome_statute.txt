@@ -1,0 +1,29 @@
+SOURCE: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XVIII-10&chapter=18&clang=_en
+RETRIEVED: 2026-12-05 (IST)
+RAW FILE SHA256: 5108109f13ec1caa0ae75de3de026607c98046718c9d1e3afbf7eda2d8804c7a
+NOTE: verbatim extracts from the page; rows are 'cell | cell | cell'.
+
+STATUS AS AT : 05-12-2026 04:15:52 EDT
+Entry into force | : | 1 July 2002, in accordance with article 126.
+Status | : | Signatories : 137. Parties : 125. 1
+
+PARTICIPANT ROWS (Participant | Signature | Ratification, Acceptance(A), Approval(AA), Accession(a)):
+Hungary 1 | 15 Jan 1999 | 30 Nov 2001
+Russian Federation 9 | 13 Sep 2000 | 
+United States of America 12 | 31 Dec 2000 | 
+Hungary Hungary "... the Government of the Republic of Hungary makes the following declaration in relation to Article 87 of the Statute of the International Criminal Court (Rome, 17 July 1998): Requests of the Court for cooperation shall be transmitted to the Government of the Republic of Hungary through diplomatic channel. These requests for cooperation and any documents supporting the request shall be made in English."
+Hungary * | 2 June 2025 | (Withdrawn) | C.N.225.2025 .TREATIES-XVIII.10
+
+FOOTNOTES:
+1 In accordance with article 127 (1) of the Rome Statute of the International Criminal Court, the Governments of the following countries notified the Secretary-General of their decision to withdraw from the Rome Statute of the International Criminal Court:
+4 |
+Participant: | Date of notification: | Date of effect: | Depositary Notification:
+Hungary * | 2 June 2025 | (Withdrawn) | C.N.225.2025 .TREATIES-XVIII.10
+Niger | 18 June 2026 | 18 June 2027 | C.N.251.2026 .TREATIES-XVIII.10
+On 29 May 2026, the Government of Hungary notified the Secretary-General of its decision to withdraw its notification of withdrawal from the Rome Statute deposited with the Secretary-General on 2 June 2025. (See C.N.180.2026 .TREATIES-XVIII.10 of 29 May 2026).
+2 On 6 November 1998, the Secretary-General received from the Government of the United States of America the following communication dated 5 November 1998, relating to the proposed corrections to the Statute circulated on 25 September 1998:
+9 In a communication received on 30 November 2016, the Government of the Russian Federation informed the Secretary-General of the following:
+I have the honour to inform you about the intention of the Russian Federation not to become a party to the Rome Statute of the International Criminal Court, which was adopted in Rome on 17 July 1998 and signed on behalf of the Russian Federation on 13 September 2000.
+I would kindly ask you, Mr. Secretary-General, to consider this instrument as an official notification of the Russian Federation in accordance with paragraph (a) of Article 18 of the Vienna Convention on the Law of Treaties of 1969.
+12 In a communication received on 6 May 2002, the Government of the United States of America informed the Secretary-General of the following:
+"This is to inform you, in connection with the Rome Statute of the International Criminal Court adopted on July 17, 1998, that the United States does not intend to become a party to the treaty. Accordingly, the United States has no legal obligations arising from its signature on December 31, 2000. The United States requests that its intention not to become a party, as expressed in this letter, be reflected in the depositary’s status lists relating to this treaty.”

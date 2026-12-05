@@ -1,0 +1,9 @@
+SOURCE: https://www.wto.org/english/thewto_e/acc_e/completeacc_e.htm
+RETRIEVED: 2026-12-05 (IST)
+RAW FILE SHA256: 2ab7f0f1d791d19c56c5e5adee38e2e4d941053c23b734f44cf7f20e634eeb7c
+NOTE: verbatim extracts from the page; rows are 'cell | cell | cell'.
+
+Rows (Member | Membership date DD/MM/YYYY | documents):
+Afghanistan | 29/07/2016 | WT/ACC/AFG/36 | WT/ACC/AFG/36/Add.1 > Download | WT/ACC/AFG/36/Add.2 | WT/L/974 | WT/L/974 | 
+Comoros | 21/08/2024 | WT/ACC/COM/51; WT/MIN(24)/3 | WT/ACC/COM/51/Add.1; WT/MIN(24)/3/Add.1 > Download | WT/ACC/COM/51/Add.2; WT/MIN(24)/3/Add.2 | WT/MIN(24)/31; WT/L/1186 | WT/MIN(24)/31; WT/L/1186 
+Timor-Leste | 30/08/2024 | WT/ACC/TLS/34; WT/MIN(24)/4 | WT/ACC/TLS/34/Add.1; WT/MIN(24)/4/Add.1 > Download | WT/ACC/TLS/34/Add.2; WT/MIN(24)/4/Add.2 | WT/MIN(24)/32, WT/L/1187 | WT/MIN(24)/32, WT/L/1

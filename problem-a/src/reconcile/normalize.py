@@ -44,12 +44,61 @@ def name_tokens(name):
     return [ABBREV.get(t, t) for t in _SPLIT.split(s) if t]
 
 
+# Long legal words, recognised even with one typo ('Limietd', 'Corporaton').
+_LEGAL_LONG = {"limited": "ltd", "private": "pvt", "corporation": "corp",
+               "incorporated": "inc", "aktiengesellschaft": "ag"}
+
+
+def _dels(tok):
+    out = {tok}
+    out.update(tok[:i] + tok[i + 1:] for i in range(len(tok)))
+    return out
+
+
+_LEGAL_DEL = {}
+for _w, _c in _LEGAL_LONG.items():
+    for _d in _dels(_w):
+        _LEGAL_DEL[_d] = _c
+_LEGAL_SORTED = {"".join(sorted(t)): t for t in LEGAL if len(t) >= 3}
+
+
+def _fix_legal(tok, at_end):
+    """Map a trailing token with a small typo onto its legal form, else return it.
+
+    Short anagrams ('pet' for 'pte') only count at the very end of the name
+    or just before another legal word, so 'Pet Foods Ltd' keeps 'pet'.
+    """
+    if tok in LEGAL:
+        return tok
+    if len(tok) >= 6:
+        for d in _dels(tok):
+            if d in _LEGAL_DEL:
+                return _LEGAL_DEL[d]
+    if at_end and 3 <= len(tok) <= 5:
+        return _LEGAL_SORTED.get("".join(sorted(tok)), tok)  # 'pet' -> 'pte'
+    return tok
+
+
 def split_name(name):
-    """Return (core tokens, legal form tokens). 'and' is noise in both."""
+    """Return (core tokens, legal form tokens).
+
+    'and' is dropped, except that '& Co' inside a name is part of its
+    identity ('Eriith & Co Bearings' is not 'Eriith Bearings'), so it
+    becomes the core token 'andco'. Legal words are only looked for at
+    the end of the name, where legal forms sit.
+    """
+    toks = name_tokens(name)
+    n = len(toks)
     core, legal = [], []
-    for t in name_tokens(name):
+    for i, t in enumerate(toks):
         if t == "and":
             continue
+        if t == "co" and i > 0 and toks[i - 1] == "and":
+            core.append("andco")
+            continue
+        if i >= n - 3:
+            at_end = i == n - 1 or toks[i + 1] in LEGAL or _fix_legal(toks[i + 1], False) in LEGAL
+            t = _fix_legal(t, at_end)
         (legal if t in LEGAL else core).append(t)
     return core, legal
 

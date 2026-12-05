@@ -1,6 +1,7 @@
 """Logistic regression in plain Python (Newton's method), so nothing needs installing."""
 import json
 import math
+from operator import mul
 
 
 def _solve(H, g):
@@ -60,8 +61,12 @@ def fit(X, y, l2=1.0, iters=12):
     return w
 
 
+def logit(x, w):
+    return sum(map(mul, w, x)) + w[-1]
+
+
 def score(w, x):
-    return sigmoid(sum(a * b for a, b in zip(w, x)) + w[-1])
+    return sigmoid(logit(x, w))
 
 
 def save(path, names, w, threshold):

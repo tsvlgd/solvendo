@@ -37,12 +37,22 @@ def prf(pred, truth, ids):
     return p, r, (2 * p * r / (p + r) if p + r else 0.0), tp, len(pred), len(gold)
 
 
+def select(scored, th, margin):
+    """Keep pairs above threshold that are also within margin of the A row's best score."""
+    best = defaultdict(float)
+    for a, b, s in scored:
+        if s > best[a]:
+            best[a] = s
+    return [(a, b) for a, b, s in scored if s >= th and s >= best[a] - margin]
+
+
 def best_threshold(scored, truth, ids):
-    best = (0, 0.5)
-    for t in [i / 100 for i in range(5, 100)]:
-        f1 = prf([(a, b) for a, b, s in scored if s >= t], truth, ids)[2]
-        best = max(best, (f1, t))
-    return best[1]
+    best = (0, 0.5, 1.0)
+    for m in (1.0, 0.5, 0.3, 0.2, 0.1, 0.05):
+        for t in [i / 100 for i in range(5, 100)]:
+            f1 = prf(select(scored, t, m), truth, ids)[2]
+            best = max(best, (f1, t, m))
+    return best[1], best[2]
 
 
 def main(pa, pb, pk, out_model=None):
@@ -75,18 +85,18 @@ def main(pa, pb, pk, out_model=None):
         print(f"  {n:12} {v:+.2f}")
 
     scored = [(A[ai].rid, B[bi].rid, model.score(w, x)) for ai, bi, x in rows]
-    th = best_threshold([s for s in scored if s[0] in train], truth, train)
+    th, margin = best_threshold([s for s in scored if s[0] in train], truth, train)
+    chosen = set(select(scored, th, margin))
     for label, part in (("train", train), ("holdout", test)):
-        p, r, f1, tp, np_, ng = prf([(a, b) for a, b, s in scored if s >= th], truth, part)
-        print(f"{label:8} threshold {th:.2f}  P {p:.4f}  R {r:.4f}  F1 {f1:.4f}  tp {tp} pred {np_} gold {ng}")
+        p, r, f1, tp, np_, ng = prf(chosen, truth, part)
+        print(f"{label:8} threshold {th:.2f} margin {margin}  P {p:.4f}  R {r:.4f}  F1 {f1:.4f}  tp {tp} pred {np_} gold {ng}")
 
     # Bootstrap over holdout A rows for an interval on F1.
     rng = random.Random(7)
     test_l = sorted(test)
     pred = defaultdict(set)
-    for a, b, s in scored:
-        if s >= th:
-            pred[a].add(b)
+    for a, b in chosen:
+        pred[a].add(b)
     f1s = []
     for _ in range(1000):
         tp = npred = ngold = 0
@@ -101,8 +111,8 @@ def main(pa, pb, pk, out_model=None):
     f1s.sort()
     print(f"holdout F1 95% interval: {f1s[25]:.4f} to {f1s[975]:.4f}")
 
-    errors = [(a, b, s) for a, b, s in scored if a in test and ((s >= th) != (b in truth.get(a, ())))]
-    return w, th, errors, A, B
+    errors = [(a, b, s) for a, b, s in scored if a in test and (((a, b) in chosen) != (b in truth.get(a, ())))]
+    return w, th, margin, errors, A, B
 
 
 if __name__ == "__main__":

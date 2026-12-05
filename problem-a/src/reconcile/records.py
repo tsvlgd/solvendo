@@ -1,23 +1,25 @@
 """Load a register CSV into compact, normalised records."""
 import csv
-from dataclasses import dataclass
 from functools import lru_cache
 
 from .normalize import address_key, city_key, parse_date, split_name
 
 
-@dataclass(slots=True)
 class Rec:
-    rid: str
-    core: tuple          # core name tokens, in order
-    compact: str         # core tokens joined without spaces
-    legal: frozenset     # legal form tokens
-    juris: str
-    city: str
-    addr: str
-    date: object         # (year, frozenset of (month, day)) or None
-    ref: str             # registry_ref digits without the file prefix
-    dels: tuple          # per core token: set of the token and its one deletion variants
+    """One normalised register row. Plain class with __slots__ so Python 3.6+ works.
+
+    core     core name tokens, in order
+    compact  core tokens joined without spaces
+    legal    legal form tokens
+    date     (year, frozenset of (month, day)) or None
+    ref      registry_ref digits without the file prefix
+    dels     per core token: the token and its one deletion variants
+    """
+    __slots__ = ("rid", "core", "compact", "legal", "juris", "city", "addr", "date", "ref", "dels")
+
+    def __init__(self, **kw):
+        for k, v in kw.items():
+            setattr(self, k, v)
 
 
 @lru_cache(maxsize=None)

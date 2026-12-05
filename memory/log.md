@@ -1,0 +1,1 @@
+- 2026-12-05: scanned inputs, scaffolded repo, created GitHub repo.

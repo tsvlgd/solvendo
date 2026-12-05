@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+matches.csv
+!problem-a/matches.csv
+.DS_Store
